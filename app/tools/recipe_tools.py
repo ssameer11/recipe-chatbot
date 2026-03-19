@@ -17,13 +17,42 @@ Note: save_conversation is intentionally NOT a tool.
 """
 
 from langchain_core.tools import tool
-
+from langchain_community.utilities import GoogleSerperAPIWrapper
+from app.config import settings
 from app.services.session import (
     save_favourite,
     get_favourites,
     remove_favourite,
 )
 
+# app/tools/recipe_tools.py — add this tool to build_tools()
+
+@tool
+def web_search_recipes(query: str) -> str:
+    """
+    Search the web for current recipe information, food trends,
+    and general cooking knowledge not in the recipe database.
+
+    Use this tool when the user asks about:
+    - Trending recipes or food trends
+    - Latest popular dishes
+    - General cooking questions not specific to stored recipes
+    - 'What is trending', 'popular recipes', 'latest food trends'
+    - Any question that needs current or general web information
+
+    Do NOT use for specific recipe instructions — use smart_recipe_search instead.
+    """
+    import os
+    from langchain_community.utilities import GoogleSerperAPIWrapper
+
+    os.environ["SERPER_API_KEY"] = settings.SERPER_API_KEY
+
+    try:
+        search  = GoogleSerperAPIWrapper()
+        results = search.run(query)
+        return f"Web search results for '{query}':\n\n{results}"
+    except Exception as e:
+        return f"Web search failed: {str(e)}"
 
 def build_tools(retriever, rewrite_chain):
     """
@@ -172,6 +201,7 @@ def build_tools(retriever, rewrite_chain):
         save_favourite_recipe,
         get_favourite_recipes,
         remove_favourite_recipe,
+        web_search_recipes
     ]
 
     tool_map = {t.name: t for t in all_tools}

@@ -1,11 +1,14 @@
 # 🍽️ Recipe Chatbot API
 
 A conversational Indian recipe assistant built with production-grade RAG architecture.
-Uses MCP tool calling so the LLM decides which operation to perform based on natural language input — recipe search, follow-up questions, and favourites management — without any hardcoded if-else logic.
+Uses MCP tool calling so the LLM decides which operation to perform based on natural language input — recipe search, web search, follow-up questions, and favourites management — without any hardcoded if-else logic.
+— allows asking general recipe questions which can be answered via web search.
+
 
 Users can interact naturally:
 - "How do I make Masala Karela?"
 - "What can I serve it with?" ← follow-up, context inferred automatically from Redis history
+- "What are the trending French recipes in 2026?" ← General question, context infered from web search
 - "Find a South Indian breakfast and save it to my favourites" ← search and save in one command
 - "Show me my favourites list"
 - "Add Masala Karela to my favourites"
@@ -20,6 +23,7 @@ Users can interact naturally:
 | Vector DB | Pinecone | Cloud (free tier) |
 | LLM | Groq llama-3.3-70b-versatile | Cloud (free) |
 | Chat History | Redis (Memurai on Windows) | Local |
+| Web Search | Serper (Google Search API) | Cloud (free tier) |
 | Favourites | Redis Hash | Local |
 | API | FastAPI | Local / deployable |
 | UI | Streamlit | Local |

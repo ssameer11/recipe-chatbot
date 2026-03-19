@@ -5,6 +5,7 @@ langchain-groq
 langchain-huggingface
 langchain-pinecone
 langchain-text-splitters
+google-search-results
 sentence-transformers
 scikit-learn
 pandas

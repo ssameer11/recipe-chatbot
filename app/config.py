@@ -17,6 +17,7 @@ class Settings(BaseSettings):
     # ── API Keys ──────────────────────────────────────────────────────────────
     GROQ_API_KEY    : str
     PINECONE_API_KEY: str
+    SERPER_API_KEY : str = ""
 
     # ── Pinecone ──────────────────────────────────────────────────────────────
     PINECONE_INDEX  : str = "recipes"
